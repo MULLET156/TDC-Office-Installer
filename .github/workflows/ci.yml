@@ -53,8 +53,8 @@ jobs:
           CI_DATA: ${{ runner.temp }}/tdc-data
         run: |
           for d in gateway dashboard modules modules/gateway/inbox modules/daysheet modules/numbers daysheet numbers; do
-            test -d "$CI_DATA/$d" || { echo "missing $d"; exit 1; }
-            test "$(stat -c %u "$CI_DATA/$d")" = 568 || { echo "$d is not owned by 568"; exit 1; }
+            sudo test -d "$CI_DATA/$d" || { echo "missing $d"; exit 1; }
+            test "$(sudo stat -c %u "$CI_DATA/$d")" = 568 || { echo "$d is not owned by 568"; exit 1; }
           done
           echo "data folder ok"
       - name: Show what happened (only if something failed)
