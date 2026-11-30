@@ -14,7 +14,9 @@ function get(url) {
   const lib = url.startsWith('https:') ? https : http;
   return new Promise((resolve, reject) => {
     // The Dashboard uses the office's own certificate, which this test machine doesn't trust.
-    const req = lib.get(url, { rejectUnauthorized: false, timeout: 5000 }, (res) => {
+    // Ask like a browser does, so a fresh Dashboard sends us to its setup page.
+    const headers = { accept: 'text/html,application/json', 'sec-fetch-mode': 'navigate' };
+    const req = lib.get(url, { rejectUnauthorized: false, timeout: 5000, headers }, (res) => {
       let body = '';
       res.setEncoding('utf8');
       res.on('data', (c) => { body += c; });
