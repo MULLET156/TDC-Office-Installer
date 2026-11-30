@@ -33,8 +33,9 @@ x-tdc-settings:
 # - Data folder layout: gateway/ (gateway only), dashboard/ (Dashboard only), modules/
 #   (Dashboard + gateway: keys, on/off switches, updates), modules/<id>/ (that module,
 #   read-only), <id>/ (that module's own records). Open Dental data is never stored.
-# - Each part updates itself nightly at 3 am. Pin a version by changing ":latest" to a
-#   version number, e.g. ":0.3.1" (UPDATE.md).
+# - Each part updates itself nightly at 3 am. Turn that off, pin a version or roll back
+#   in Dashboard -> Settings -> Updates (UPDATE.md). ":latest" below is only the version
+#   a new install starts from; leave it.
 
 x-tdc-app: &app
   restart: unless-stopped
