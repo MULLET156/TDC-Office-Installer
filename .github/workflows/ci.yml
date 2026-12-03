@@ -65,7 +65,7 @@ jobs:
           node test/smoke.js
       - name: Restore the backup on the first screen, then open every module
         run: node test/backup.js restore "$RUNNER_TEMP/ci.tdcbak"
-      - name: After restore: the AI key is back, only where it was
+      - name: "After restore: the AI key is back, only where it was"
         env:
           CI_DATA: ${{ runner.temp }}/tdc-data
         run: |
